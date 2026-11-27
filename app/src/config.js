@@ -23,7 +23,19 @@ export const SEED_DIR = path.join(DATA_DIR, 'seed');
 export const DB_FILE = process.env.DB_FILE ? path.resolve(process.env.DB_FILE) : path.join(DATA_DIR, 'justintube.db');
 export const MAX_UPLOAD_BYTES = Number(process.env.MAX_UPLOAD_BYTES || 512 * 1024 * 1024);
 
-for (const dir of [DATA_DIR, UPLOAD_DIR, SEED_DIR]) fs.mkdirSync(dir, { recursive: true });
+// Storage must be writable before anything else loads; fail with a message that
+// names the path instead of a bare stack (serverless platforms boot read-only).
+for (const dir of [DATA_DIR, UPLOAD_DIR, SEED_DIR]) {
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.accessSync(dir, fs.constants.W_OK);
+  } catch (err) {
+    const hint = /read-only|EROFS|EACCES|ENOTDIR/.test(`${err.code} ${err.message}`)
+      ? 'This filesystem is read-only. Serverless platforms (Vercel, Netlify Functions, Lambda) cannot host SQLite or uploads — set DATA_DIR to a persistent volume, or run on a host with a disk (Docker/Render/Fly).'
+      : 'Check that DATA_DIR exists and is writable by the process user.';
+    throw new Error(`Storage not writable: ${dir} (${err.code || err.message}). ${hint}`);
+  }
+}
 
 /** JWT secret: env wins, otherwise a secret persisted next to the database so restarts keep sessions valid. */
 export function jwtSecret() {

@@ -1,6 +1,7 @@
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
-import { get } from './db.js';
+import crypto from 'node:crypto';
+import { get, run } from './db.js';
 import { COOKIE_SECURE, SESSION_COOKIE, SESSION_TTL_MS, jwtSecret, PALETTE } from './config.js';
 
 const TOKEN_TTL = '7d';
@@ -9,7 +10,23 @@ export const hashPassword = (plain) => bcrypt.hash(plain, 10);
 export const verifyPassword = (plain, hash) => bcrypt.compare(plain, hash);
 
 export function signToken(user) {
-  return jwt.sign({ sub: user.id, handle: user.handle }, jwtSecret(), { expiresIn: TOKEN_TTL });
+  return jwt.sign({ sub: user.id, handle: user.handle, jti: crypto.randomUUID() }, jwtSecret(), { expiresIn: TOKEN_TTL });
+}
+
+/** Server-side logout: the token id is blacklisted until its natural expiry, so a
+ *  copied cookie stops working the moment the user signs out. */
+export function revokeCurrentToken(req) {
+  const token = tokenFrom(req);
+  if (!token) return false;
+  try {
+    const payload = jwt.verify(token, jwtSecret());
+    if (!payload.jti) return false;
+    run('INSERT OR IGNORE INTO revoked_tokens (jti, expires_at) VALUES (?, ?)',
+      payload.jti, new Date(payload.exp * 1000).toISOString());
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function colorFor(seed) {
@@ -90,6 +107,7 @@ export function attachUser(req, _res, next) {
   if (!token) return next();
   try {
     const payload = jwt.verify(token, jwtSecret());
+    if (payload.jti && get('SELECT 1 AS x FROM revoked_tokens WHERE jti = ?', payload.jti)) return next();
     const row = loadUser(payload.sub);
     if (row) req.user = publicUser(row);
   } catch {

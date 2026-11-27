@@ -71,6 +71,11 @@ CREATE TABLE IF NOT EXISTS comments (
   created_at TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS revoked_tokens (
+  jti        TEXT PRIMARY KEY,
+  expires_at TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS searches (
   id         INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id    INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -90,6 +95,9 @@ export const all = (sql, ...params) => db.prepare(sql).all(...params);
 export const get = (sql, ...params) => db.prepare(sql).get(...params);
 export const run = (sql, ...params) => db.prepare(sql).run(...params);
 export const now = () => new Date().toISOString();
+
+export const purgeExpiredTokens = () =>
+  db.prepare('DELETE FROM revoked_tokens WHERE expires_at < ?').run(new Date().toISOString());
 
 export function transaction(fn) {
   db.exec('BEGIN');

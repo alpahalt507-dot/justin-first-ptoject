@@ -1,6 +1,9 @@
 import { createApp } from './app.js';
 import { PORT, DATA_DIR, DB_FILE } from './config.js';
-import { get } from './db.js';
+import { get, purgeExpiredTokens } from './db.js';
+
+purgeExpiredTokens();
+setInterval(purgeExpiredTokens, 6 * 60 * 60 * 1000).unref();
 
 const app = createApp();
 

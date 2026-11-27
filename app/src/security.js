@@ -46,6 +46,11 @@ export function csrfGuard(req, res, next) {
   if (method === 'GET' || method === 'HEAD' || method === 'OPTIONS') return next();
   if (!hasSessionCookie(req)) return next();
 
+  // A custom header cannot be set by a cross-site form/browser request without a
+  // CORS preflight, which this API never grants — so it is a valid CSRF token
+  // for scripted clients that legitimately hold the cookie.
+  if (req.get('x-requested-with') === 'XMLHttpRequest') return next();
+
   const source = req.get('origin') || req.get('referer');
   if (!source) {
     return res.status(403).json({ error: 'Blocked write without an origin header', code: 'CSRF' });

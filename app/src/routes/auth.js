@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { get, run, now } from '../db.js';
 import {
   clearSessionCookie, colorFor, hashPassword, loadUser, publicUser, requireAuth,
-  setSessionCookie, signToken, verifyPassword,
+  revokeCurrentToken, setSessionCookie, signToken, verifyPassword,
 } from '../auth.js';
 import { rateLimit } from '../ratelimit.js';
 
@@ -82,6 +82,7 @@ authRouter.get('/me', (req, res) => {
 /** Clears the httpOnly session cookie. Tokens are stateless, so clients holding a
  *  bearer token should simply discard it. */
 authRouter.post('/logout', (req, res) => {
+  revokeCurrentToken(req);
   clearSessionCookie(res);
   res.json({ ok: true });
 });

@@ -232,3 +232,28 @@ npm test
 - `fly.toml` — Fly.io: `fly volumes create jt_data --size 5`, then `fly deploy`. HTTPS forced, machine suspends when idle.
 
 Both mount the same `/app/data` path the Dockerfile declares, so uploads and the SQLite file survive redeploys.
+
+## Smoke test any deployment
+
+```bash
+npm run smoke                              # http://localhost:4000
+npm run smoke -- https://your-domain.com   # live site
+```
+
+19 checks: SPA shell + CSP, health/DB read, cookie login, like, comment, range streaming,
+poster, subscribe, search, upload, ownership delete, fake-container rejection, logout.
+Exits non-zero on failure, so it can gate a deploy.
+
+## Sessions are revocable
+
+Logout blacklists the token's `jti` in `revoked_tokens` until its natural expiry, so a copied
+cookie stops working immediately rather than staying valid for 7 days. Expired rows are purged
+on boot and every 6 hours.
+
+## Vercel is not a supported host
+
+Vercel functions run on a read-only bundle with no persistent disk. This app opens SQLite and
+creates `data/uploads` at import time, so on Vercel every dynamic route fails with
+`FUNCTION_INVOCATION_FAILED` while static files still serve. That is a runtime-model mismatch,
+not a bug you can patch: either deploy to a host with a volume (Docker, Render, Fly — see below)
+or replace SQLite and disk uploads with managed services and make the data layer async.
