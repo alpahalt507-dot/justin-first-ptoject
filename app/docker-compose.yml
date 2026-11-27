@@ -1,0 +1,26 @@
+services:
+  app:
+    build: .
+    image: justintube:latest
+    restart: unless-stopped
+    ports:
+      - "4000:4000"
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATA_DIR: /app/data
+      # Required in production: without it a random secret is generated on boot,
+      # which logs everyone out on every deploy.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env or the shell}
+      YOUTUBE_API_KEY: ${YOUTUBE_API_KEY:-}
+      YOUTUBE_REGION: ${YOUTUBE_REGION:-US}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-536870912}
+    volumes:
+      - justintube-data:/app/data
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+volumes:
+  justintube-data:

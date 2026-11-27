@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JustinTube</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='12' width='60' height='40' rx='12' fill='%23e50914'/%3E%3Cpath d='M26 22l16 10-16 10z' fill='white'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ===== INTRO ===== -->
+<div id="intro">
+  <div id="tap">
+    <div class="pl"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
+    <span>Click to start</span>
+  </div>
+  <div id="rays"></div>
+  <div id="introStage">
+    <svg id="bigJ" viewBox="0 0 120 160" aria-hidden="true">
+      <path class="glow" d="M28 18h64v18H46v34h34v18H46v54H28z" fill="#e50914"/>
+      <path class="stem" d="M28 18h64v18H46v34h34v18H46v54H28z" fill="none" stroke="#fff" stroke-width="4"/>
+    </svg>
+    <div id="word"></div>
+  </div>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="hl">
+    <button class="ib" id="burger" aria-label="Menu">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </button>
+    <div class="logo" id="logo"><span>Justin</span><b>Tube</b></div>
+  </div>
+
+  <form class="search" id="sf" role="search">
+    <input id="q" placeholder="Search" autocomplete="off" aria-label="Search JustinTube">
+    <div id="recent"></div>
+    <button type="submit" aria-label="Search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M20.87 20.17l-5.59-5.59A6.96 6.96 0 0017 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.68 0 3.22-.59 4.42-1.59l5.59 5.59.86-.83zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+    </button>
+  </form>
+
+  <div class="hr">
+    <button class="up" id="uploadBtn" title="Upload a video">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 13h-3v3H9v-3H6v-2h3V8h2v3h3v2zm3-7H3v12h14v-3.2l4 3.2V6l-4 3.2V6zm-1 10H4V8h12v8z"/></svg>
+      <span>Upload</span>
+    </button>
+    <div id="authArea"></div>
+  </div>
+</header>
+
+<!-- ===== SIDEBAR ===== -->
+<aside id="side">
+  <button class="nav on" data-route="/"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 4.33l7 6.12V20h-4v-6H9v6H5v-9.55l7-6.12M12 3L4 10v11h6v-6h4v6h6V10l-8-7z"/></svg>Home</button>
+  <button class="nav" data-route="/shorts"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M17.77 10.32l-1.2-.5L18 9.06a3.74 3.74 0 00-3.5-6.62L6 6.94a3.74 3.74 0 00.23 6.74l1.2.49L6 14.93a3.75 3.75 0 003.5 6.63l8.5-4.5a3.74 3.74 0 00-.23-6.74zM10 14.65v-5.3L15 12l-5 2.65z"/></svg>Shorts</button>
+  <button class="nav" data-route="/subs"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M4 4h16v2H4zm2 3h12v2H6zm14 4v9H4v-9h16zm-1 1H5v7h14v-7zm-9 1v5l5-2.5L10 13z"/></svg>Subscriptions</button>
+  <hr>
+  <h4>You</h4>
+  <button class="nav" data-route="/history"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M14.97 16.95L10 13.87V7h2v5.76l4.03 2.49-1.06 1.7zM12 3a9 9 0 100 18 9 9 0 000-18m0-1c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/></svg>History</button>
+  <button class="nav" data-route="/liked"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h4h1h9.43c1.06 0 1.98-.67 2.19-1.61l1.34-6c.27-1.2-.69-2.39-2.19-2.39zM7 20H4v-8h3v8zm12.98-6.83l-1.34 6c-.1.48-.64.83-1.21.83H8v-8.61l5.6-6.06c.19-.21.48-.33.78-.33.26 0 .5.11.63.3.07.1.15.26.09.47l-1.52 4.94-.4 1.29h5.91c.55 0 1.07.3 1.1.6z"/></svg>Liked videos</button>
+  <hr>
+  <h4>Subscriptions</h4>
+  <div id="subsList"></div>
+</aside>
+
+<!-- ===== MAIN ===== -->
+<main id="main">
+  <div id="home">
+    <div class="chips" id="chips"></div>
+    <div id="personal"></div>
+    <div class="gh" id="gh">More to explore</div>
+    <div class="grid" id="grid"></div>
+    <div id="ytResults"></div>
+    <div id="gridFoot" style="padding:0 24px 60px;text-align:center"></div>
+  </div>
+
+  <div id="watch">
+    <div class="primary">
+      <div class="player paused" id="player">
+        <video id="vid" playsinline preload="metadata"></video>
+        <div id="ytWrap" class="ytwrap" hidden><div id="ytHost"></div></div>
+        <div id="ytFallback" class="ytfb" hidden>
+          <div>
+            <div class="ytfbIcon"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg></div>
+            <h3 id="ytFallbackTitle">This video can’t be played here</h3>
+            <p id="ytFallbackText"></p>
+            <a id="ytFallbackLink" class="ytfbLink" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>
+          </div>
+        </div>
+        <div class="bigplay"><div><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div>
+        <div class="ctrl">
+          <div class="bar" id="bar"><i id="fill"></i></div>
+          <div class="row">
+            <button class="ib" id="pp" aria-label="Play"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></button>
+            <button class="ib" id="mute" aria-label="Mute"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0014 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg></button>
+            <span id="time">0:00 / 0:00</span>
+            <span class="sp"></span>
+            <button class="ib" id="fs" aria-label="Fullscreen"><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <h1 class="title" id="wt"></h1>
+      <div class="src" id="wSource"></div>
+      <div class="actions">
+        <div class="chan">
+          <div class="dot" id="wd"></div>
+          <div><b id="wc"></b><small id="ws"></small></div>
+          <button class="subbtn" id="subbtn">Subscribe</button>
+        </div>
+        <div class="pills">
+          <button class="pill" id="like">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.77 11h-4.23l1.52-4.94C16.38 5.03 15.54 4 14.38 4c-.58 0-1.14.24-1.52.65L7 11H3v10h14.43c1.06 0 1.98-.67 2.19-1.61l1.34-6c.27-1.2-.69-2.39-2.19-2.39z"/></svg>
+            <span id="lc">0</span>
+          </button>
+          <button class="pill" id="share">Share</button>
+          <a class="pill" id="ytOpen" target="_blank" rel="noopener noreferrer" hidden>Open on YouTube</a>
+          <button class="pill" id="deleteBtn" style="display:none">Delete</button>
+        </div>
+      </div>
+      <div class="desc"><b id="wv"></b><div id="wdsc" style="margin-top:6px"></div></div>
+
+      <div class="cm">
+        <h3 id="cn">Comments</h3>
+        <form class="add" id="cf"><div class="avatar" id="ciAv">?</div><input id="ci" placeholder="Add a comment..." maxlength="2000"><button type="submit">Comment</button></form>
+        <div id="cl"></div>
+      </div>
+    </div>
+    <div class="secondary" id="rel"></div>
+  </div>
+</main>
+
+<!-- ===== AUTH MODAL ===== -->
+<div class="modal" id="authModal">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <h2>Welcome back</h2>
+    <div class="tabs">
+      <button class="tab on" data-tab="login">Sign in</button>
+      <button class="tab" data-tab="register">Create account</button>
+    </div>
+    <form id="loginForm" class="authform">
+      <label>Email or handle<input name="identifier" autocomplete="username" required placeholder="demo@justintube.dev"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••"></label>
+      <p class="err" id="loginErr"></p>
+      <button class="cta" type="submit">Sign in</button>
+      <p class="hint">Demo account: <b>demo@justintube.dev</b> / <b>demo1234</b></p>
+    </form>
+    <form id="registerForm" class="authform" hidden>
+      <label>Name<input name="displayName" autocomplete="name" required maxlength="40" placeholder="Your name"></label>
+      <label>Handle<input name="handle" required pattern="[a-z0-9_]{3,24}" placeholder="lowercase_handle"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="new-password" required minlength="8" placeholder="At least 8 characters"></label>
+      <p class="err" id="registerErr"></p>
+      <button class="cta" type="submit">Create account</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== UPLOAD MODAL ===== -->
+<div class="modal" id="uploadModal">
+  <div class="sheet">
+    <button class="x" data-close aria-label="Close">&times;</button>
+    <h2>Upload video</h2>
+    <form id="upForm" class="authform">
+      <label class="drop" id="drop">
+        <input id="upFile" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-matroska" hidden>
+        <span id="dropLabel">Choose an MP4 / WebM file — or drop it here</span>
+      </label>
+      <div id="upPreview" class="upprev" hidden>
+        <img id="upPoster" alt="Video thumbnail">
+        <div id="upMeta"></div>
+      </div>
+      <label>Title<input name="title" id="upTitle" required maxlength="200" placeholder="Give your video a title"></label>
+      <label>Category
+        <select name="category" id="upCat"></select>
+      </label>
+      <label>Description<textarea name="description" id="upDesc" rows="3" maxlength="5000" placeholder="Tell viewers about your video"></textarea></label>
+      <div class="progress" id="upProgress" hidden><i id="upBar"></i></div>
+      <p class="err" id="upErr"></p>
+      <button class="cta" type="submit" id="upSubmit" disabled>Upload</button>
+    </form>
+  </div>
+</div>
+
+<!-- ===== ACCOUNT MENU ===== -->
+<div class="menu" id="acctMenu" hidden>
+  <button id="menuChannel">Your channel</button>
+  <button id="menuUpload">Upload video</button>
+  <button id="menuSignout">Sign out</button>
+</div>
+
+<!-- ===== FLOATING SEARCH (home only) ===== -->
+<div id="fabSearch" hidden>
+  <form id="fabForm" class="fabPanel" hidden>
+    <input id="fabQ" type="search" placeholder="Search JustinTube" autocomplete="off" aria-label="Search JustinTube">
+    <button type="submit" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M20.87 20.17l-5.59-5.59A6.96 6.96 0 0017 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.68 0 3.22-.59 4.42-1.59l5.59 5.59.86-.83zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+    </button>
+  </form>
+  <button id="fabBtn" type="button" aria-label="Open search" aria-controls="fabForm" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.87 20.17l-5.59-5.59A6.96 6.96 0 0017 10c0-3.87-3.13-7-7-7s-7 3.13-7 7 3.13 7 7 7c1.68 0 3.22-.59 4.42-1.59l5.59 5.59.86-.83zM10 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg>
+  </button>
+</div>
+
+<div id="toast"></div>
+
+<script src="/js/api.js"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
