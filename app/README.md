@@ -225,3 +225,10 @@ npm test
 ```
 
 32 tests across three files: `test/api.test.js` (auth, upload, streaming ranges, likes, comments, subscriptions, history, home feed, ownership), `test/security.test.js` (headers, cookie flags, CSRF, signature sniffing, rate limiting), `test/youtube.test.js` (link parsing, durations, error mapping, keyless behaviour).
+
+### Platform manifests
+
+- `render.yaml` — Render blueprint: Docker runtime, `/api/health` check, auto-generated `JWT_SECRET`, 5 GB disk at `/app/data`.
+- `fly.toml` — Fly.io: `fly volumes create jt_data --size 5`, then `fly deploy`. HTTPS forced, machine suspends when idle.
+
+Both mount the same `/app/data` path the Dockerfile declares, so uploads and the SQLite file survive redeploys.

@@ -1,0 +1,25 @@
+# Render blueprint — https://render.com/docs/blueprint-spec
+# Deploy: push the repo, then "New > Blueprint" and point at this file.
+services:
+  - type: web
+    name: justintube
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter            # a persistent disk requires a paid instance type
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /app/data
+      - key: JWT_SECRET
+        generateValue: true   # Render creates and stores a strong secret
+      - key: YOUTUBE_API_KEY
+        sync: false           # set in the dashboard; optional
+      - key: YOUTUBE_REGION
+        value: US
+    disk:
+      name: justintube-data
+      mountPath: /app/data
+      sizeGB: 5
